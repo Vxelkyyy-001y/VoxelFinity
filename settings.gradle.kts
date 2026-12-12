@@ -1,10 +1,16 @@
 pluginManagement {
     repositories {
-        // Chaquopy 17.0.0 plugin marker is published to Maven Central.
-        // Put it first so Gradle resolves the plugin from the verified repository.
-        mavenCentral()
         google()
+        mavenCentral()
         gradlePluginPortal()
+    }
+
+    resolutionStrategy {
+        eachPlugin {
+            if (requested.id.id == "com.chaquo.python") {
+                useModule("com.chaquo.python:gradle:${requested.version}")
+            }
+        }
     }
 }
 
